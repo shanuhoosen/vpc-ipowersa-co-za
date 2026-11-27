@@ -58,8 +58,8 @@ tailwind.config = {
   .reveal.in { opacity:1; transform:none; }
   .reveal.r2 { transition-delay:.1s } .reveal.r3 { transition-delay:.2s } .reveal.r4 { transition-delay:.3s }
 
-  .grad-text { background:linear-gradient(90deg,#2273b5 0%,#2b8fd6 50%,#45a9e6 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .glow-text { background:linear-gradient(90deg,#b9ebfb 0%,#69cff3 45%,#45a9e6 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .grad-text { color:#2273b5; }
+  .glow-text { color:#69cff3; }
   .grad-bg { background:linear-gradient(135deg,#69cff3 0%,#2b8fd6 45%,#305997 100%); }
   .navy-bg { background:linear-gradient(160deg,#1b335a 0%,#0a1628 100%); }
 
@@ -105,9 +105,9 @@ tailwind.config = {
   #main-nav.scrolled .burger-line { background:#0a1628; }
   .nav-link { position:relative; }
   .nav-link::after { content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px; background:linear-gradient(90deg,#69cff3,#2b8fd6); transition:width .3s ease; }
-  .nav-link:hover::after { width:100%; }
+  @media (hover:hover) { .nav-link:hover::after { width:100%; } }
   .nav-drop { position:relative; }
-  .nav-drop .drop { position:absolute; top:100%; left:-1rem; padding-top:.9rem; opacity:0; pointer-events:none; transform:translateY(6px); transition:all .25s ease; }
+  .nav-drop .drop { position:absolute; top:100%; left:-1rem; padding-top:.9rem; opacity:0; pointer-events:none; transform:translateY(6px); transition:opacity .25s cubic-bezier(.23,1,.32,1), transform .25s cubic-bezier(.23,1,.32,1); }
   .nav-drop:hover .drop, .nav-drop:focus-within .drop { opacity:1; pointer-events:auto; transform:none; }
 
   #mobile-menu { max-height:0; overflow:hidden; transition:max-height .45s cubic-bezier(.22,1,.36,1); }
@@ -119,11 +119,11 @@ tailwind.config = {
 
   /* Buttons */
   .btn-primary { background:linear-gradient(135deg,#45a9e6,#2b8fd6 50%,#2273b5); color:#fff; box-shadow:0 4px 20px rgba(43,143,214,.4); transition:transform .25s ease, box-shadow .25s ease; }
-  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(43,143,214,.55); }
+  @media (hover:hover) { .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(43,143,214,.55); } }
   .btn-ink { background:#0a1628; color:#fff; box-shadow:0 4px 20px rgba(10,22,40,.25); transition:transform .25s ease, background .25s ease; }
-  .btn-ink:hover { transform:translateY(-2px); background:#1b335a; }
+  @media (hover:hover) { .btn-ink:hover { transform:translateY(-2px); background:#1b335a; } }
   .btn-outline { border:2px solid rgba(255,255,255,.55); color:#fff; background:rgba(10,22,40,.4); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); transition:transform .25s ease, background .25s ease, border-color .25s ease; }
-  .btn-outline:hover { transform:translateY(-2px); background:rgba(255,255,255,.1); border-color:#fff; }
+  @media (hover:hover) { .btn-outline:hover { transform:translateY(-2px); background:rgba(255,255,255,.1); border-color:#fff; } }
 
   .eyebrow { display:inline-flex; align-items:center; gap:.75rem; font-size:.76rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#5d7290; }
   .eyebrow::before { content:''; width:42px; height:2px; background:linear-gradient(90deg,#69cff3,#2b8fd6); border-radius:2px; }
@@ -133,9 +133,9 @@ tailwind.config = {
   .accent-divider { width:48px; height:3px; background:linear-gradient(90deg,#69cff3,#2b8fd6); border-radius:4px; }
 
   .card-lift { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
-  .card-lift:hover { transform:translateY(-6px); box-shadow:0 24px 50px -14px rgba(27,51,90,.28); border-color:#acd9f5; }
+  @media (hover:hover) { .card-lift:hover { transform:translateY(-6px); box-shadow:0 24px 50px -14px rgba(27,51,90,.28); border-color:#acd9f5; } }
   .card-lift img.ic { transition: transform .4s cubic-bezier(.22,1,.36,1); }
-  .card-lift:hover img.ic { transform: scale(1.08) rotate(-3deg); }
+  @media (hover:hover) { .card-lift:hover img.ic { transform: scale(1.08) rotate(-3deg); } }
 
   /* Range chart */
   .range-track { position:relative; height:46px; border-radius:10px; background:#eaf2f9; overflow:hidden; }
@@ -153,7 +153,7 @@ tailwind.config = {
   .hub-center { position:absolute; left:50%; top:50%; width:30%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:24%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:linear-gradient(160deg,#1b335a,#0a1628); box-shadow:0 0 0 14px rgba(43,143,214,.08), 0 0 0 30px rgba(43,143,214,.04), 0 30px 60px -20px rgba(27,51,90,.7); transform-origin:center; }
   .hub-center img { width:58%; animation:floaty 5s ease-in-out infinite; }
   .hub-node { position:absolute; width:19%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:22%; background:#fff; border:1.5px solid #d6ecfa; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.15rem; text-align:center; box-shadow:0 12px 30px -12px rgba(10,22,40,.25); transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
-  .hub-node:hover { transform:translate(-50%,-50%) scale(1.08); border-color:#69cff3; box-shadow:0 18px 40px -12px rgba(43,143,214,.45); }
+  @media (hover:hover) { .hub-node:hover { transform:translate(-50%,-50%) scale(1.08); border-color:#69cff3; box-shadow:0 18px 40px -12px rgba(43,143,214,.45); } }
   .hub-node img { width:56%; }
   .hub-node span { font-size:clamp(.52rem,1.05vw,.7rem); font-weight:700; color:#11233d; line-height:1.1; padding:0 .25rem; font-family:"Space Grotesk",sans-serif; }
 
@@ -164,22 +164,22 @@ tailwind.config = {
   .loop .ring-flow { fill:none; stroke:url(#loopgrad); stroke-width:1.1; stroke-linecap:round; stroke-dasharray:18 233.3; animation:loopflow 7s linear infinite; }
   @keyframes loopflow { to { stroke-dashoffset:-251.3 } }
   .loop-node { position:absolute; width:22%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; background:rgba(10,22,40,.88); border:1.5px solid rgba(105,207,243,.55); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.25rem; color:#fff; text-align:center; transition:transform .3s ease, background .3s ease; }
-  .loop-node:hover, .loop-node.active { transform:translate(-50%,-50%) scale(1.1); background:rgba(43,143,214,.55); }
+  .loop-node.active { transform:translate(-50%,-50%) scale(1.1); background:rgba(43,143,214,.55); }
   .loop-node i { color:#8ddcf6; font-size:clamp(.9rem,2vw,1.25rem); }
   .loop-node span { font-size:clamp(.55rem,1.05vw,.7rem); font-weight:700; line-height:1.1; padding:0 .3rem; font-family:"Space Grotesk",sans-serif; }
   .loop-node b { position:absolute; top:-4px; right:-2px; width:24px; height:24px; border-radius:50%; background:#69cff3; color:#0a1628; font-size:.68rem; font-weight:800; display:flex; align-items:center; justify-content:center; font-family:"Space Grotesk",sans-serif; }
   .loop-core { position:absolute; left:50%; top:50%; width:34%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:radial-gradient(circle at 35% 30%, rgba(105,207,243,.25), rgba(10,22,40,.9) 70%); box-shadow:0 0 0 12px rgba(43,143,214,.08), 0 0 60px rgba(105,207,243,.2); }
   .step-row { transition:background .3s ease, border-color .3s ease, transform .3s ease; }
-  .step-row:hover, .step-row.active { background:rgba(105,207,243,.08); border-color:rgba(105,207,243,.45); transform:translateX(4px); }
+  .step-row.active { background:rgba(105,207,243,.08); border-color:rgba(105,207,243,.45); transform:translateX(4px); }
 
   /* Certificates */
   .cert { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
-  .cert:hover { transform:translateY(-6px) rotate(-.4deg); box-shadow:0 26px 50px -16px rgba(27,51,90,.3); }
+  @media (hover:hover) { .cert:hover { transform:translateY(-6px) rotate(-.4deg); box-shadow:0 26px 50px -16px rgba(27,51,90,.3); } }
   .std-tag { display:inline-flex; align-items:center; gap:.35rem; font-family:"Space Grotesk",sans-serif; font-size:.74rem; font-weight:600; padding:.3rem .6rem; border-radius:6px; background:#eef7fd; color:#1b335a; border:1px solid #d6ecfa; }
 
   /* Purpose quadrant */
   .quad { transition: transform .3s ease, background .3s ease; }
-  .quad:hover { transform:scale(1.02); background:rgba(105,207,243,.12); }
+  @media (hover:hover) { .quad:hover { transform:scale(1.02); background:rgba(105,207,243,.12); } }
 
   .faq-item .faq-answer { max-height:0; overflow:hidden; transition:max-height .45s cubic-bezier(.22,1,.36,1); }
   .faq-item.open .faq-answer { max-height:380px; }
@@ -187,7 +187,7 @@ tailwind.config = {
   .faq-item.open .chev { transform: rotate(180deg); }
   .faq-item.open { border-color:#acd9f5; box-shadow:0 12px 32px -14px rgba(43,143,214,.35); }
 
-  .field { width:100%; border:1.5px solid #d9e6f1; border-radius:10px; padding:.8rem 1rem; font:inherit; font-size:.95rem; background:#fff; color:#11233d; transition:border-color .2s ease, box-shadow .2s ease; }
+  .field { width:100%; border:1.5px solid #d9e6f1; border-radius:10px; padding:.8rem 1rem; font:inherit; font-size:1rem; background:#fff; color:#11233d; transition:border-color .2s ease, box-shadow .2s ease; }
   .field:focus { outline:none; border-color:#2b8fd6; box-shadow:0 0 0 4px rgba(43,143,214,.14); }
   .label { display:block; font-size:.82rem; font-weight:600; color:#11233d; margin-bottom:.4rem; }
 
@@ -195,12 +195,26 @@ tailwind.config = {
   .scroll-mouse::after { content:''; position:absolute; left:50%; top:7px; width:4px; height:8px; margin-left:-2px; border-radius:2px; background:#69cff3; animation:scrollDot 1.8s ease-in-out infinite; }
   .sine-band { height:4px; background:linear-gradient(90deg,#d6ecfa 0 50%,#2b8fd6 50% 100%); background-size:40px 4px; animation:shimmer 2.2s linear infinite; border-radius:4px; }
 
-  #to-top { opacity:0; pointer-events:none; transform:translateY(12px); transition:all .35s ease; }
+  #to-top { opacity:0; pointer-events:none; transform:translateY(12px); transition:opacity .35s cubic-bezier(.23,1,.32,1), transform .35s cubic-bezier(.23,1,.32,1); }
   #to-top.show { opacity:1; pointer-events:auto; transform:none; }
 
   section[id] { scroll-margin-top:84px; }
   .form-status { display:none; }
   .form-status.show { display:block; }
+
+  /* Craft floor (BUILD_RULES s10): browser surfaces, press feedback, touch */
+  ::selection { background:#2b8fd6; color:#fff; }
+  html { -webkit-tap-highlight-color:transparent; }
+  :focus-visible { outline:2px solid #2b8fd6; outline-offset:3px; border-radius:6px; }
+  .bg-ink :focus-visible, .navy-bg :focus-visible, #hero :focus-visible { outline-color:#69cff3; }
+  .btn-primary:active, .btn-ink:active, .btn-outline:active, button:active { transform:scale(.97); transition-duration:.1s; }
+  .min-h-screen { min-height:100svh; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; animation-delay:0s !important; transition-duration:.01ms !important; transition-delay:0s !important; scroll-behavior:auto !important; }
+    .fade-up, .reveal { opacity:1 !important; transform:none !important; }
+    .ring-deco, .schem .pulse, .schem .flux, .schem .wave-in, .schem .wave-out, .hub svg.links line, .loop .ring-flow, .sine-band, .scroll-mouse::after, .hub-center img, .diag .pulse, .diag .enclosure { animation:none !important; }
+    .hero-bg, .parallax-band { background-attachment:scroll; }
+  }
 </style>
   <link rel="icon" href="./assets/favicon.png">
   <link rel="shortcut icon" href="./assets/favicon.png">
@@ -272,8 +286,7 @@ tailwind.config = {
   <div class="paper-glow w-[520px] h-[520px] bg-primary-500/25 -right-40 top-10"></div>
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-32 pb-24 lg:pt-36 grid lg:grid-cols-12 gap-12 items-center w-full">
     <div class="lg:col-span-6 text-white">
-      <div class="fade-up d1 eyebrow dark">Proudly South African OEM · Level 1 BBBEE</div>
-      <h1 class="fade-up d2 mt-6 font-display font-bold text-[2.6rem] sm:text-6xl lg:text-[4.1rem] leading-[1.02]">World-class, <span class="glow-text">African-engineered</span> power solutions.</h1>
+      <h1 class="fade-up d2 font-display font-bold text-[2.6rem] sm:text-6xl lg:text-[4.1rem] leading-[1.02]">World-class, <span class="glow-text">African-engineered</span> power solutions.</h1>
       <p class="fade-up d3 mt-6 text-lg text-white/75 max-w-xl leading-relaxed">iPOWER designs, manufactures, repairs and refurbishes high-quality, low-loss distribution and power transformers, miniature substations and medium voltage switchgear for utility, municipal, mining, commercial and industrial projects.</p>
       <div class="fade-up d4 mt-9 flex flex-wrap gap-4">
         <a href="#quote" class="btn-primary rounded-lg px-7 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-file-signature"></i> Request a quote</a>
@@ -400,8 +413,7 @@ tailwind.config = {
       </div>
     </div>
     <div class="reveal r2">
-      <div class="section-badge"><i class="fas fa-flag text-xs"></i> Who we are</div>
-      <h2 class="mt-5 font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">South African transformer <span class="grad-text">manufacturing excellence</span></h2>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">South African transformer <span class="grad-text">manufacturing excellence</span></h2>
       <p class="mt-6 text-lg text-ink-500 leading-relaxed">iPOWER is a proudly South African original equipment manufacturer specialising in the design, manufacture, refurbishment and maintenance of electrical power infrastructure, with more than 20 years of combined industry experience.</p>
       <p class="mt-4 text-ink-400 leading-relaxed">Our modern facility combines advanced engineering, precision manufacturing and rigorous testing to produce products that comply with SANS, IEC and ISO standards, with a focus on reliability, energy efficiency and long-term value.</p>
       <div class="mt-8 grid sm:grid-cols-2 gap-4">
@@ -429,8 +441,7 @@ tailwind.config = {
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="grid lg:grid-cols-12 gap-12 items-end">
       <div class="lg:col-span-5 reveal">
-        <div class="section-badge"><i class="fas fa-ruler-horizontal text-xs"></i> The range at a glance</div>
-        <h2 class="mt-5 font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">From <span class="grad-text">10 kVA to 10 MVA</span>, within 36 kV.</h2>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">From <span class="grad-text">10 kVA to 10 MVA</span>, within 36 kV.</h2>
         <p class="mt-5 text-ink-400 leading-relaxed">Low-loss transformers across three decades of rating, plus miniature substations built to Eskom and SANS 1029 specifications.</p>
       </div>
       <div class="lg:col-span-7 reveal r2 text-sm text-ink-400 lg:text-right">Rating axis is logarithmic. Figures from iPOWER's published product range.</div>
@@ -494,8 +505,7 @@ tailwind.config = {
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
       <div class="max-w-2xl reveal">
-        <div class="section-badge"><i class="fas fa-cubes text-xs"></i> Our products</div>
-        <h2 class="mt-5 font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">Transformers for <span class="grad-text">every application</span></h2>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">Transformers for <span class="grad-text">every application</span></h2>
         <p class="mt-5 text-ink-400 leading-relaxed">Standard distribution units through to furnace, rectifier and converter transformers engineered around a specific process.</p>
       </div>
       <a href="#quote" class="reveal r2 btn-ink rounded-lg px-6 py-3.5 font-semibold inline-flex items-center gap-2 self-start lg:self-auto"><i class="fas fa-file-signature"></i> Quote on a product</a>
@@ -555,8 +565,7 @@ tailwind.config = {
   <div class="blueprint-light absolute inset-0 pointer-events-none"></div>
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
     <div class="text-center max-w-3xl mx-auto reveal">
-      <div class="section-badge"><i class="fas fa-diagram-project text-xs"></i> What we do</div>
-      <h2 class="mt-5 font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">Complete electrical power <span class="grad-text">infrastructure solutions</span></h2>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">Complete electrical power <span class="grad-text">infrastructure solutions</span></h2>
       <p class="mt-5 text-ink-400 leading-relaxed">Eight lines of manufacturing and support for utility, commercial, industrial and infrastructure projects throughout South Africa and beyond.</p>
     </div>
 
@@ -598,8 +607,7 @@ tailwind.config = {
   <div class="paper-glow w-[480px] h-[480px] bg-primary-600/25 -left-40 top-20"></div>
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
     <div class="max-w-3xl reveal">
-      <div class="section-badge dark"><i class="fas fa-rotate text-xs"></i> How we do it</div>
-      <h2 class="mt-5 font-display font-bold text-4xl sm:text-5xl leading-[1.05]">Built on engineering excellence, <span class="glow-text">supported for life.</span></h2>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl leading-[1.05]">Built on engineering excellence, <span class="glow-text">supported for life.</span></h2>
       <p class="mt-5 text-white/65 leading-relaxed">Every iPOWER solution follows a structured process, and the relationship continues after delivery: maintenance, repairs and refurbishment bring the asset back round the loop.</p>
     </div>
     <div class="mt-16 grid lg:grid-cols-2 gap-14 items-center">
@@ -640,8 +648,7 @@ tailwind.config = {
 <section id="accreditations" class="relative py-24 lg:py-32 overflow-hidden">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="text-center max-w-3xl mx-auto reveal">
-      <div class="section-badge"><i class="fas fa-certificate text-xs"></i> Accreditations</div>
-      <h2 class="mt-5 font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">Certified quality <span class="grad-text">&amp; compliance</span></h2>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">Certified quality <span class="grad-text">&amp; compliance</span></h2>
       <p class="mt-5 text-ink-400 leading-relaxed">Products manufactured to recognised industry standards and accredited quality systems. Certificates are available on request.</p>
     </div>
     <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -697,8 +704,7 @@ tailwind.config = {
   <div class="blueprint absolute inset-0 pointer-events-none"></div>
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-14 items-center text-white">
     <div class="reveal">
-      <div class="section-badge dark"><i class="fas fa-handshake text-xs"></i> Why choose iPOWER</div>
-      <h2 class="mt-5 font-display font-bold text-4xl sm:text-5xl leading-[1.05]">Our purpose is <span class="glow-text">what sets us apart.</span></h2>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl leading-[1.05]">Our purpose is <span class="glow-text">what sets us apart.</span></h2>
       <p class="mt-5 text-white/70 leading-relaxed text-lg">To partner with our clients in achieving exceptional results through innovative manufacturing technologies and tailored electrical products and solutions that meet their unique requirements.</p>
       <p class="mt-4 text-white/55 text-sm leading-relaxed">Competitively priced products, shorter lead-times, stock availability and best-in-class housekeeping, while conforming to the latest international standards.</p>
     </div>
@@ -719,8 +725,7 @@ tailwind.config = {
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="grid lg:grid-cols-12 gap-12 items-end">
       <div class="lg:col-span-6 reveal">
-        <div class="section-badge"><i class="fas fa-seedling text-xs"></i> Sustainability</div>
-        <h2 class="mt-5 font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">Long-term value in <span class="grad-text">economic, social and environmental</span> terms</h2>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">Long-term value in <span class="grad-text">economic, social and environmental</span> terms</h2>
       </div>
       <p class="lg:col-span-6 reveal r2 text-ink-400 leading-relaxed">As a manufacturer of critical electrical distribution infrastructure, iPOWER contributes through the capital it provides, skills development, employment, technology development, research and innovation.</p>
     </div>
@@ -751,8 +756,7 @@ tailwind.config = {
 <section id="news" class="relative py-24 lg:py-28 bg-white">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="reveal">
-      <div class="section-badge"><i class="fas fa-newspaper text-xs"></i> Latest news</div>
-      <h2 class="mt-5 font-display font-bold text-4xl leading-[1.05] text-ink">From the <span class="grad-text">iPOWER newsroom</span></h2>
+      <h2 class="font-display font-bold text-4xl leading-[1.05] text-ink">From the <span class="grad-text">iPOWER newsroom</span></h2>
     </div>
     <div class="mt-10 grid md:grid-cols-2 gap-6">
       <article class="reveal card-lift rounded-[22px] border border-mist-dark overflow-hidden bg-white grid sm:grid-cols-5">
@@ -775,8 +779,7 @@ tailwind.config = {
 <section id="faq" class="relative py-24 lg:py-32 bg-mist">
   <div class="max-w-4xl mx-auto px-5 lg:px-8">
     <div class="text-center reveal">
-      <div class="section-badge"><i class="fas fa-circle-question text-xs"></i> FAQ</div>
-      <h2 class="mt-5 font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">Questions we're <span class="grad-text">often asked</span></h2>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">Questions we're <span class="grad-text">often asked</span></h2>
     </div>
     <div class="mt-12 space-y-3">
       <div class="faq-item reveal rounded-2xl border border-mist-dark bg-white transition"><button class="faq-q w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false"><span class="font-display font-bold text-ink text-lg">What range of transformers do you manufacture?</span><i class="chev fas fa-chevron-down text-primary"></i></button><div class="faq-answer"><p class="px-6 pb-6 text-ink-400 leading-relaxed">Single and three phase, distribution and power, dry type and oil filled transformers from 10 kVA up to 10 MVA within the 36 kV voltage class, plus furnace, rectifier, converter and special application transformers.</p></div></div>
@@ -795,8 +798,7 @@ tailwind.config = {
   <div class="blueprint absolute inset-0 pointer-events-none"></div>
   <img src="./assets/mark-white-512.png" alt="" aria-hidden="true" class="ring-deco w-[420px] -right-24 -bottom-40 opacity-10">
   <div class="relative max-w-5xl mx-auto px-5 lg:px-8 text-center text-white reveal">
-    <div class="section-badge dark"><i class="fas fa-file-signature text-xs"></i> Request a quote</div>
-    <h2 class="mt-5 font-display font-bold text-4xl sm:text-5xl leading-[1.05]">Looking for a reliable <span class="glow-text">electrical manufacturing partner?</span></h2>
+    <h2 class="font-display font-bold text-4xl sm:text-5xl leading-[1.05]">Looking for a reliable <span class="glow-text">electrical manufacturing partner?</span></h2>
     <p class="mt-5 text-lg text-white/75 max-w-2xl mx-auto">From new transformers and complete miniature substations to MV switchgear and refurbishment of existing equipment, tell us about your project and we'll send a competitive quotation.</p>
     <div class="mt-9 flex flex-wrap justify-center gap-4">
       <a href="tel:+27130040693" class="btn-primary rounded-lg px-7 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-phone"></i> Call 013 004 0693</a>
@@ -810,8 +812,7 @@ tailwind.config = {
 <section id="contact" class="relative py-24 lg:py-32 bg-white">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="text-center max-w-2xl mx-auto reveal">
-      <div class="section-badge"><i class="fas fa-paper-plane text-xs"></i> Get in touch</div>
-      <h2 class="mt-5 font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">Contact Us</h2>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl leading-[1.05] text-ink">Contact Us</h2>
       <div class="accent-divider mx-auto mt-6"></div>
       <p class="mt-6 text-lg text-ink-400">Ready to power your next project? Send us your requirements and the iPOWER team will come back to you.</p>
     </div>
@@ -857,7 +858,7 @@ tailwind.config = {
           <div class="sm:col-span-2"><label class="label" for="c-location">Your location</label><input id="c-location" name="Location" class="field" autocomplete="address-level2" placeholder="Town or project site"></div>
         </div>
         <div><label class="label" for="c-msg">What are your requirements? *</label><textarea id="c-msg" name="Message" rows="5" class="field" required placeholder="Rating (kVA), voltages, quantity, timeline or the fault you're seeing."></textarea></div>
-        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 8 + 1? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary w-full sm:w-auto rounded-lg px-8 py-4 font-semibold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send enquiry</button>
+        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 6 + 5? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary w-full sm:w-auto rounded-lg px-8 py-4 font-semibold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send enquiry</button>
         <p class="form-status rounded-xl bg-primary-50 text-primary-800 px-4 py-3 text-sm" role="status"></p>
       </form>
     </div>
@@ -880,30 +881,30 @@ tailwind.config = {
     <div class="md:col-span-3">
       <h4 class="font-display font-bold text-white">Products</h4>
       <ul class="mt-5 space-y-2.5 text-sm">
-        <li><a href="distribution-transformers.html" class="hover:text-cyan transition">Distribution transformers</a></li>
-        <li><a href="step-up-step-down-transformers.html" class="hover:text-cyan transition">Step-up &amp; step-down</a></li>
-        <li><a href="mini-substations.html" class="hover:text-cyan transition">Mini-substations</a></li>
-        <li><a href="special-and-customized-transformers.html" class="hover:text-cyan transition">Special &amp; customised</a></li>
-        <li><a href="converter-transformers.html" class="hover:text-cyan transition">Converter transformers</a></li>
-        <li><a href="furnace-transformers.html" class="hover:text-cyan transition">Furnace transformers</a></li>
-        <li><a href="rectifier-transformers.html" class="hover:text-cyan transition">Rectifier transformers</a></li>
+        <li><a href="distribution-transformers.html" class="inline-block py-3 -my-3 hover:text-cyan transition">Distribution transformers</a></li>
+        <li><a href="step-up-step-down-transformers.html" class="inline-block py-3 -my-3 hover:text-cyan transition">Step-up &amp; step-down</a></li>
+        <li><a href="mini-substations.html" class="inline-block py-3 -my-3 hover:text-cyan transition">Mini-substations</a></li>
+        <li><a href="special-and-customized-transformers.html" class="inline-block py-3 -my-3 hover:text-cyan transition">Special &amp; customised</a></li>
+        <li><a href="converter-transformers.html" class="inline-block py-3 -my-3 hover:text-cyan transition">Converter transformers</a></li>
+        <li><a href="furnace-transformers.html" class="inline-block py-3 -my-3 hover:text-cyan transition">Furnace transformers</a></li>
+        <li><a href="rectifier-transformers.html" class="inline-block py-3 -my-3 hover:text-cyan transition">Rectifier transformers</a></li>
       </ul>
     </div>
     <div class="md:col-span-2">
       <h4 class="font-display font-bold text-white">Company</h4>
       <ul class="mt-5 space-y-2.5 text-sm">
-        <li><a href="#about" class="hover:text-cyan transition">Who we are</a></li>
-        <li><a href="#services" class="hover:text-cyan transition">What we do</a></li>
-        <li><a href="repairs-maintenance.html" class="hover:text-cyan transition">Repairs &amp; maintenance</a></li>
-        <li><a href="#accreditations" class="hover:text-cyan transition">Accreditations</a></li>
-        <li><a href="#sustainability" class="hover:text-cyan transition">Sustainability</a></li>
-        <li><a href="#faq" class="hover:text-cyan transition">FAQ</a></li>
+        <li><a href="#about" class="inline-block py-3 -my-3 hover:text-cyan transition">Who we are</a></li>
+        <li><a href="#services" class="inline-block py-3 -my-3 hover:text-cyan transition">What we do</a></li>
+        <li><a href="repairs-maintenance.html" class="inline-block py-3 -my-3 hover:text-cyan transition">Repairs &amp; maintenance</a></li>
+        <li><a href="#accreditations" class="inline-block py-3 -my-3 hover:text-cyan transition">Accreditations</a></li>
+        <li><a href="#sustainability" class="inline-block py-3 -my-3 hover:text-cyan transition">Sustainability</a></li>
+        <li><a href="#faq" class="inline-block py-3 -my-3 hover:text-cyan transition">FAQ</a></li>
       </ul>
     </div>
     <div class="md:col-span-3">
       <h4 class="font-display font-bold text-white">Contact</h4>
       <ul class="mt-5 space-y-3 text-sm">
-        <li class="flex gap-3"><i class="fas fa-phone text-primary-400 mt-1"></i><a href="tel:+27130040693" class="hover:text-cyan transition">013 004 0693</a></li>
+        <li class="flex gap-3"><i class="fas fa-phone text-primary-400 mt-1"></i><a href="tel:+27130040693" class="inline-block py-3 -my-3 hover:text-cyan transition">013 004 0693</a></li>
         <li class="flex gap-3"><i class="fas fa-envelope text-primary-400 mt-1"></i><a href="mailto:info@ipowersa.co.za" class="hover:text-cyan transition break-all">info@ipowersa.co.za</a></li>
         <li class="flex gap-3"><i class="fas fa-file-invoice-dollar text-primary-400 mt-1"></i><a href="mailto:sales@ipowersa.co.za" class="hover:text-cyan transition break-all">sales@ipowersa.co.za</a></li>
         <li class="flex gap-3"><i class="fas fa-location-dot text-primary-400 mt-1"></i><span>59 New Road, Glen Austin AH, Midrand, Gauteng</span></li>
@@ -944,6 +945,7 @@ tailwind.config = {
   burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
   menu.querySelectorAll('.mobile-link').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
 
+  var RM=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var io=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 
@@ -951,6 +953,7 @@ tailwind.config = {
   var cio=new IntersectionObserver(function(entries){ entries.forEach(function(e){
     if(!e.isIntersecting) return; cio.unobserve(e.target);
     var el=e.target, end=+el.dataset.count, t0=null;
+    if(RM){ el.textContent=end; return; }
     function step(t){ if(!t0) t0=t; var p=Math.min((t-t0)/1400,1); el.textContent=Math.round(end*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }); },{threshold:.5});
@@ -971,7 +974,7 @@ tailwind.config = {
   rows.forEach(function(x){ x.addEventListener('mouseenter', function(){ hi(x.dataset.step); }); });
   if(loopNodes.length){ var cur=0, loopEl=document.getElementById('loop'), hovering=false;
     loopEl.addEventListener('mouseenter', function(){ hovering=true; }); loopEl.addEventListener('mouseleave', function(){ hovering=false; });
-    setInterval(function(){ if(hovering) return; cur=cur%5+1; hi(String(cur)); }, 2600); }
+    if(!RM) setInterval(function(){ if(hovering) return; cur=cur%5+1; hi(String(cur)); }, 2600); }
 
   document.querySelectorAll('.faq-q').forEach(function(q){
     q.addEventListener('click', function(){
@@ -1012,7 +1015,7 @@ tailwind.config = {
 <script>
 (function(){
   var _lt=Date.now();
-  var _ans=9;
+  var _ans=11;
   document.querySelectorAll('form').forEach(function(f){
     f.addEventListener('submit',function(e){
       var hp=f.querySelector('[name="website_url_hp"]');
@@ -1064,7 +1067,7 @@ tailwind.config = {
   { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
 </style>
 
-<div id="chatbot-label" onclick="toggleChat()">Chat to us 👋</div><button id="chatbot-btn" onclick="toggleChat()" aria-label="Chat with iPOWER Transformers South Africa"><img id="chatbot-btn-logo" src="./assets/mark-white-256.png" alt="iPOWER" style="width:72%;height:72%;object-fit:contain"><span id="chatbot-btn-close" style="display:none;font-size:24px;line-height:1;color:#2b8fd6;">✕</span></button>
+<div id="chatbot-label" onclick="toggleChat()">Chat to us 👋</div><script>(function(){var l=document.getElementById('chatbot-label');function f(){var b=innerHeight+scrollY>=document.documentElement.scrollHeight-140;l.style.visibility=b?'hidden':'';}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();</script><button id="chatbot-btn" onclick="toggleChat()" aria-label="Chat with iPOWER Transformers South Africa"><img id="chatbot-btn-logo" src="./assets/mark-white-256.png" alt="iPOWER" style="width:72%;height:72%;object-fit:contain"><span id="chatbot-btn-close" style="display:none;font-size:24px;line-height:1;color:#2b8fd6;">✕</span></button>
 <div id="chatbot-window">
   <div id="chat-header">
     <h3><span class="status"></span>iPOWER Transformers South Africa</h3>
