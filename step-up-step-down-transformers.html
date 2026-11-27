@@ -26,7 +26,7 @@ tailwind.config = {
         primary: {DEFAULT:'#2b8fd6', 50:'#eef7fd', 100:'#d6ecfa', 200:'#acd9f5', 300:'#69cff3', 400:'#45a9e6', 500:'#2b8fd6', 600:'#2273b5', 700:'#305997', 800:'#1b335a', 900:'#132643'},
         cyan:    {DEFAULT:'#69cff3', 200:'#b9ebfb', 300:'#8ddcf6', 400:'#69cff3'},
         amber:   {DEFAULT:'#f7be34', 400:'#f7be34'},
-        ink:     {DEFAULT:'#0a1628', 900:'#060e1b', 800:'#0a1628', 700:'#11233d', 600:'#1b335a', 500:'#3a5478', 400:'#5d7290'},
+        ink:     {DEFAULT:'#0a1628', 900:'#060e1b', 800:'#0a1628', 700:'#11233d', 600:'#1b335a', 500:'#3a5478', 400:'#4a5f7c'},
         mist:    {DEFAULT:'#f3f8fc', dark:'#dfeaf4'}
       },
       fontFamily: {
@@ -118,7 +118,7 @@ tailwind.config = {
   #burger.open .l3 { transform:translateY(-6px) rotate(-45deg); }
 
   /* Buttons */
-  .btn-primary { background:linear-gradient(135deg,#45a9e6,#2b8fd6 50%,#2273b5); color:#fff; box-shadow:0 4px 20px rgba(43,143,214,.4); transition:transform .25s ease, box-shadow .25s ease; }
+  .btn-primary { background:linear-gradient(135deg,#2273b5,#1f6aa8 50%,#305997); color:#fff; box-shadow:0 4px 20px rgba(43,143,214,.4); transition:transform .25s ease, box-shadow .25s ease; }
   @media (hover:hover) { .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(43,143,214,.55); } }
   .btn-ink { background:#0a1628; color:#fff; box-shadow:0 4px 20px rgba(10,22,40,.25); transition:transform .25s ease, background .25s ease; }
   @media (hover:hover) { .btn-ink:hover { transform:translateY(-2px); background:#1b335a; } }
@@ -324,7 +324,7 @@ tailwind.config = {
   <div class="blueprint absolute inset-0 pointer-events-none"></div>
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
     <div class="lg:col-span-8">
-      <nav class="fade-up d1 text-xs font-semibold uppercase tracking-[.16em] text-white/55" aria-label="Breadcrumb"><a href="index.html" class="hover:text-cyan">Home</a> <span class="mx-2">/</span> <a href="index.html#products" class="hover:text-cyan">Products</a> <span class="mx-2">/</span> Step-up &amp; step-down</nav>
+      <nav class="fade-up d1 text-xs font-semibold uppercase tracking-[.16em] text-white/80" aria-label="Breadcrumb"><a href="index.html" class="hover:text-cyan">Home</a> <span class="mx-2">/</span> <a href="index.html#products" class="hover:text-cyan">Products</a> <span class="mx-2">/</span> Step-up &amp; step-down</nav>
       <h1 class="fade-up d2 mt-5 font-display font-bold text-4xl sm:text-6xl leading-[1.03]">Step Up &amp; Step Down Transformers</h1>
       <p class="fade-up d3 mt-5 text-lg text-white/75 max-w-2xl">Match voltage levels so systems work together.</p>
       <div class="fade-up d4 mt-8 flex flex-wrap gap-4">
@@ -388,7 +388,7 @@ tailwind.config = {
 <!-- ============ RELATED ============ -->
 <section id="related" class="relative py-20 bg-white">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
-    <div class="reveal flex items-end justify-between gap-4"><h2 class="font-display font-bold text-3xl text-ink">Other iPOWER products</h2><a href="repairs-maintenance.html" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-primary-600">Repairs &amp; maintenance <i class="fas fa-arrow-right text-xs"></i></a></div>
+    <div class="reveal flex items-end justify-between gap-4"><h2 class="font-display font-bold text-3xl text-ink">Other iPOWER products</h2><a href="repairs-maintenance.html" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-primary-700">Repairs &amp; maintenance <i class="fas fa-arrow-right text-xs"></i></a></div>
     <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4"><a href="distribution-transformers.html" class="reveal card-lift group rounded-2xl border border-mist-dark bg-white p-5 flex items-center justify-between gap-3"><span class="font-display font-bold text-ink">Distribution transformers</span><i class="fas fa-arrow-right text-primary text-sm transition group-hover:translate-x-1"></i></a><a href="mini-substations.html" class="reveal card-lift group rounded-2xl border border-mist-dark bg-white p-5 flex items-center justify-between gap-3"><span class="font-display font-bold text-ink">Mini-substations</span><i class="fas fa-arrow-right text-primary text-sm transition group-hover:translate-x-1"></i></a><a href="special-and-customized-transformers.html" class="reveal card-lift group rounded-2xl border border-mist-dark bg-white p-5 flex items-center justify-between gap-3"><span class="font-display font-bold text-ink">Special &amp; customised</span><i class="fas fa-arrow-right text-primary text-sm transition group-hover:translate-x-1"></i></a><a href="converter-transformers.html" class="reveal card-lift group rounded-2xl border border-mist-dark bg-white p-5 flex items-center justify-between gap-3"><span class="font-display font-bold text-ink">Converter transformers</span><i class="fas fa-arrow-right text-primary text-sm transition group-hover:translate-x-1"></i></a><a href="furnace-transformers.html" class="reveal card-lift group rounded-2xl border border-mist-dark bg-white p-5 flex items-center justify-between gap-3"><span class="font-display font-bold text-ink">Furnace transformers</span><i class="fas fa-arrow-right text-primary text-sm transition group-hover:translate-x-1"></i></a><a href="rectifier-transformers.html" class="reveal card-lift group rounded-2xl border border-mist-dark bg-white p-5 flex items-center justify-between gap-3"><span class="font-display font-bold text-ink">Rectifier transformers</span><i class="fas fa-arrow-right text-primary text-sm transition group-hover:translate-x-1"></i></a></div>
   </div>
 </section>
@@ -406,12 +406,12 @@ tailwind.config = {
         <div class="blueprint absolute inset-0 pointer-events-none"></div>
         <img src="./assets/mark-white-512.png" alt="" aria-hidden="true" class="absolute -right-20 -bottom-20 w-72 opacity-10 pointer-events-none">
         <img src="./assets/logo-full-white.png" alt="iPOWER" class="relative h-16 w-auto">
-        <p class="relative mt-3 text-white/60 text-sm">Transformers South Africa</p>
+        <p class="relative mt-3 text-white/75 text-sm">Transformers South Africa</p>
         <ul class="relative mt-8 space-y-6">
-          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-phone"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/50 font-semibold">Phone</div><a href="tel:+27130040693" class="block font-semibold hover:text-cyan transition">013 004 0693</a></div></li>
-          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-envelope"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/50 font-semibold">General</div><a href="mailto:info@ipowersa.co.za" class="block font-semibold hover:text-cyan transition break-all">info@ipowersa.co.za</a></div></li>
-          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-file-invoice-dollar"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/50 font-semibold">Sales &amp; quotes</div><a href="mailto:sales@ipowersa.co.za" class="block font-semibold hover:text-cyan transition break-all">sales@ipowersa.co.za</a></div></li>
-          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-location-dot"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/50 font-semibold">Address</div><p class="font-semibold leading-snug">59 New Road, Glen Austin AH,<br>Midrand, Gauteng, South Africa</p></div></li>
+          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-phone"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/75 font-semibold">Phone</div><a href="tel:+27130040693" class="block font-semibold hover:text-cyan transition">013 004 0693</a></div></li>
+          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-envelope"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/75 font-semibold">General</div><a href="mailto:info@ipowersa.co.za" class="block font-semibold hover:text-cyan transition break-all">info@ipowersa.co.za</a></div></li>
+          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-file-invoice-dollar"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/75 font-semibold">Sales &amp; quotes</div><a href="mailto:sales@ipowersa.co.za" class="block font-semibold hover:text-cyan transition break-all">sales@ipowersa.co.za</a></div></li>
+          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-location-dot"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/75 font-semibold">Address</div><p class="font-semibold leading-snug">59 New Road, Glen Austin AH,<br>Midrand, Gauteng, South Africa</p></div></li>
         </ul>
       </div>
       <form id="contact-form" class="reveal r2 lg:col-span-3 rounded-[28px] border border-mist-dark p-8 sm:p-10 space-y-5 bg-white shadow-xl shadow-ink/5" data-subject="Step-up &amp; step-down enquiry" action="javascript:void(0)"><div style="position:absolute;left:-9999px;top:-9999px;height:0;width:0;overflow:hidden;"><input type="text" name="website_url_hp" tabindex="-1" autocomplete="off"></div>
@@ -425,7 +425,7 @@ tailwind.config = {
         </div>
         <input type="hidden" name="Product" value="Step-up &amp; step-down">
         <div><label class="label" for="c-msg">What are your requirements? *</label><textarea id="c-msg" name="Message" rows="5" class="field" required placeholder="Rating (kVA), voltages, quantity, timeline or the fault you're seeing."></textarea></div>
-        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 3 + 6? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary w-full sm:w-auto rounded-lg px-8 py-4 font-semibold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send enquiry</button>
+        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 9 + 4? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary w-full sm:w-auto rounded-lg px-8 py-4 font-semibold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send enquiry</button>
         <p class="form-status rounded-xl bg-primary-50 text-primary-800 px-4 py-3 text-sm" role="status"></p>
       </form>
     </div>
@@ -476,9 +476,9 @@ tailwind.config = {
       </ul>
     </div>
   </div>
-  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/45">
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/70">
     <p>&copy; 2026 iPOWER Transformers South Africa. All rights reserved.</p>
-    <p>Website by <a href="https://vantagepc.co.za" target="_blank" rel="noopener" class="text-white/70 hover:text-cyan transition">Vantage Point Consulting</a></p>
+    <p>Website by <a href="https://vantagepc.co.za" target="_blank" rel="noopener" class="text-white/90 hover:text-cyan transition">Vantage Point Consulting</a></p>
   </div>
 </footer>
 
@@ -580,7 +580,7 @@ tailwind.config = {
 <script>
 (function(){
   var _lt=Date.now();
-  var _ans=9;
+  var _ans=13;
   document.querySelectorAll('form').forEach(function(f){
     f.addEventListener('submit',function(e){
       var hp=f.querySelector('[name="website_url_hp"]');

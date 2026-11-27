@@ -26,7 +26,7 @@ tailwind.config = {
         primary: {DEFAULT:'#2b8fd6', 50:'#eef7fd', 100:'#d6ecfa', 200:'#acd9f5', 300:'#69cff3', 400:'#45a9e6', 500:'#2b8fd6', 600:'#2273b5', 700:'#305997', 800:'#1b335a', 900:'#132643'},
         cyan:    {DEFAULT:'#69cff3', 200:'#b9ebfb', 300:'#8ddcf6', 400:'#69cff3'},
         amber:   {DEFAULT:'#f7be34', 400:'#f7be34'},
-        ink:     {DEFAULT:'#0a1628', 900:'#060e1b', 800:'#0a1628', 700:'#11233d', 600:'#1b335a', 500:'#3a5478', 400:'#5d7290'},
+        ink:     {DEFAULT:'#0a1628', 900:'#060e1b', 800:'#0a1628', 700:'#11233d', 600:'#1b335a', 500:'#3a5478', 400:'#4a5f7c'},
         mist:    {DEFAULT:'#f3f8fc', dark:'#dfeaf4'}
       },
       fontFamily: {
@@ -118,7 +118,7 @@ tailwind.config = {
   #burger.open .l3 { transform:translateY(-6px) rotate(-45deg); }
 
   /* Buttons */
-  .btn-primary { background:linear-gradient(135deg,#45a9e6,#2b8fd6 50%,#2273b5); color:#fff; box-shadow:0 4px 20px rgba(43,143,214,.4); transition:transform .25s ease, box-shadow .25s ease; }
+  .btn-primary { background:linear-gradient(135deg,#2273b5,#1f6aa8 50%,#305997); color:#fff; box-shadow:0 4px 20px rgba(43,143,214,.4); transition:transform .25s ease, box-shadow .25s ease; }
   @media (hover:hover) { .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(43,143,214,.55); } }
   .btn-ink { background:#0a1628; color:#fff; box-shadow:0 4px 20px rgba(10,22,40,.25); transition:transform .25s ease, background .25s ease; }
   @media (hover:hover) { .btn-ink:hover { transform:translateY(-2px); background:#1b335a; } }
@@ -323,9 +323,9 @@ tailwind.config = {
     <!-- Animated transformer schematic -->
     <div class="lg:col-span-6 fade-up d3">
       <div class="glass rounded-[28px] p-5 sm:p-7">
-        <div class="flex items-center justify-between text-white/60 text-[.7rem] font-semibold uppercase tracking-[.16em]">
-          <span><i class="fas fa-wave-square text-cyan mr-2"></i>How a transformer works</span>
-          <span class="hidden sm:inline">iPOWER range: 10 kVA – 10 MVA</span>
+        <div class="flex items-center justify-between text-white text-[.7rem] font-semibold uppercase tracking-[.16em]">
+          <span class="rounded-md bg-ink/70 px-2 py-1"><i class="fas fa-wave-square text-cyan mr-2"></i>How a transformer works</span>
+          <span class="hidden sm:inline rounded-md bg-ink/70 px-2 py-1">iPOWER range: 10 kVA – 10 MVA</span>
         </div>
         <svg class="schem mt-4 w-full h-auto" viewBox="0 0 560 340" role="img" aria-label="Diagram: higher voltage enters the primary winding, magnetic flux in the core induces a lower voltage in the secondary winding, which supplies residential, commercial and industrial users.">
           <defs>
@@ -370,10 +370,10 @@ tailwind.config = {
             <path d="M478,262 v-12 l7,-5 v5 l7,-5 v5 l7,-5 v17z" fill="#8ddcf6"/>
           </g>
         </svg>
-        <div class="mt-3 grid grid-cols-3 gap-2 text-center text-[.68rem] sm:text-xs font-semibold text-white/75">
-          <div class="rounded-lg bg-white/5 py-2"><i class="fas fa-house text-cyan mr-1"></i> Residential</div>
-          <div class="rounded-lg bg-white/5 py-2"><i class="fas fa-building text-cyan mr-1"></i> Commercial</div>
-          <div class="rounded-lg bg-white/5 py-2"><i class="fas fa-industry text-cyan mr-1"></i> Industrial</div>
+        <div class="mt-3 grid grid-cols-3 gap-2 text-center text-[.68rem] sm:text-xs font-semibold text-white/90">
+          <div class="rounded-lg bg-ink/60 py-2"><i class="fas fa-house text-cyan mr-1"></i> Residential</div>
+          <div class="rounded-lg bg-ink/60 py-2"><i class="fas fa-building text-cyan mr-1"></i> Commercial</div>
+          <div class="rounded-lg bg-ink/60 py-2"><i class="fas fa-industry text-cyan mr-1"></i> Industrial</div>
         </div>
       </div>
     </div>
@@ -477,7 +477,7 @@ tailwind.config = {
           <div>
             <div class="flex justify-between text-sm font-semibold text-ink-700 mb-2"><span><i class="fas fa-bolt text-primary mr-2"></i>Power &amp; distribution transformers</span><span class="text-ink-400">10 kVA – 10 MVA</span></div>
             <div class="range-track"><span class="tick" style="left:33.33%"></span><span class="tick" style="left:66.66%"></span>
-              <div class="range-fill grad-bg" style="left:0;--w:100%">Full range</div></div>
+              <div class="range-fill grad-bg" style="left:0;--w:100%"><span class="rounded-md bg-ink/80 px-2 py-0.5 text-white">Full range</span></div></div>
           </div>
           <div>
             <div class="flex justify-between text-sm font-semibold text-ink-700 mb-2"><span><i class="fas fa-box text-primary mr-2"></i>Miniature substations</span><span class="text-ink-400">100 kVA – 2 000 kVA</span></div>
@@ -534,46 +534,46 @@ tailwind.config = {
       <a href="distribution-transformers.html" class="reveal card-lift group rounded-[22px] border border-mist-dark bg-white p-6 flex flex-col lg:col-span-2 lg:row-span-2 relative overflow-hidden">
         <div class="blueprint-light absolute inset-0 pointer-events-none"></div>
         <div class="relative flex-1 flex items-center justify-center py-6"><img src="./assets/ic-distribution.png" alt="" class="ic w-48 lg:w-64"></div>
-        <div class="relative"><span class="text-[.68rem] font-bold uppercase tracking-[.16em] text-primary">Most requested</span>
-          <h3 class="mt-1 font-display font-bold text-2xl text-ink">Distribution transformers</h3>
+        <span class="absolute top-5 right-5 z-10 rounded-full bg-primary-50 text-primary-700 text-xs font-bold px-3 py-1">Most requested</span>
+        <div class="relative"><h3 class="font-display font-bold text-2xl text-ink">Distribution transformers</h3>
           <p class="mt-2 text-sm text-ink-400 leading-relaxed">Stable, safe power from high-voltage distribution systems to residential, commercial and industrial users, built for low-maintenance, long-term performance.</p>
-          <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary-600">View product <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i></span></div>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary-700">View product <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i></span></div>
       </a>
       <a href="step-up-step-down-transformers.html" class="reveal r2 card-lift group rounded-[22px] border border-mist-dark bg-white p-6 flex flex-col">
         <div class="flex items-center justify-center h-28"><span class="w-20 h-20 rounded-2xl grad-bg text-white flex items-center justify-center text-3xl"><i class="fas fa-arrows-up-down"></i></span></div>
         <h3 class="mt-3 font-display font-bold text-lg text-ink">Step-up &amp; step-down</h3>
         <p class="mt-1.5 text-sm text-ink-400">Adjust voltage up or down so different electrical systems work together safely.</p>
-        <span class="mt-auto pt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary-600">View <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i></span>
+        <span class="mt-auto pt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary-700">View <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i></span>
       </a>
       <a href="mini-substations.html" class="reveal r3 card-lift group rounded-[22px] border border-mist-dark bg-white p-6 flex flex-col">
         <div class="flex items-center justify-center h-28"><img src="./assets/ic-minisub.png" alt="" class="ic h-28"></div>
         <h3 class="mt-3 font-display font-bold text-lg text-ink">Mini-substations</h3>
         <p class="mt-1.5 text-sm text-ink-400">100 kVA to 2 000 kVA, up to 22 kV, to Eskom &amp; SANS 1029 specifications.</p>
-        <span class="mt-auto pt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary-600">View <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i></span>
+        <span class="mt-auto pt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary-700">View <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i></span>
       </a>
       <a href="special-and-customized-transformers.html" class="reveal r2 card-lift group rounded-[22px] border border-mist-dark bg-white p-6 flex flex-col">
         <div class="flex items-center justify-center h-28"><img src="./assets/ic-custom.png" alt="" class="ic h-28"></div>
         <h3 class="mt-3 font-display font-bold text-lg text-ink">Special &amp; customised</h3>
         <p class="mt-1.5 text-sm text-ink-400">Tailored designs for unique applications and complex power challenges.</p>
-        <span class="mt-auto pt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary-600">View <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i></span>
+        <span class="mt-auto pt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary-700">View <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i></span>
       </a>
       <a href="converter-transformers.html" class="reveal r3 card-lift group rounded-[22px] border border-mist-dark bg-white p-6 flex flex-col">
         <div class="flex items-center justify-center h-28"><span class="w-20 h-20 rounded-2xl navy-bg text-cyan flex items-center justify-center text-3xl"><i class="fas fa-gauge-high"></i></span></div>
         <h3 class="mt-3 font-display font-bold text-lg text-ink">Converter transformers</h3>
         <p class="mt-1.5 text-sm text-ink-400">Supply variable speed drives, designed for the harmonics they inject.</p>
-        <span class="mt-auto pt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary-600">View <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i></span>
+        <span class="mt-auto pt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary-700">View <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i></span>
       </a>
       <a href="furnace-transformers.html" class="reveal card-lift group rounded-[22px] border border-mist-dark bg-white p-6 flex flex-col sm:flex-row sm:items-center gap-5 lg:col-span-2">
         <span class="shrink-0 w-20 h-20 rounded-2xl text-white flex items-center justify-center text-3xl" style="background:linear-gradient(135deg,#f7be34,#e0782a)"><i class="fas fa-fire-flame-curved"></i></span>
         <div class="flex-1"><h3 class="font-display font-bold text-lg text-ink">Furnace transformers</h3>
         <p class="mt-1.5 text-sm text-ink-400">AC and DC electric arc furnace units for the smelting industry, with many taps and on-load tap changers.</p>
-        <span class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary-600">View <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i></span></div>
+        <span class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary-700">View <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i></span></div>
       </a>
       <a href="rectifier-transformers.html" class="reveal r2 card-lift group rounded-[22px] border border-mist-dark bg-white p-6 flex flex-col sm:flex-row sm:items-center gap-5 lg:col-span-2">
         <span class="shrink-0 w-20 h-20 rounded-2xl grad-bg text-white flex items-center justify-center text-3xl"><i class="fas fa-wave-square"></i></span>
         <div class="flex-1"><h3 class="font-display font-bold text-lg text-ink">Rectifier transformers</h3>
         <p class="mt-1.5 text-sm text-ink-400">Three-phase bridge, six-phase double star and twelve-pulse phase-shifted designs, matched to your plant.</p>
-        <span class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary-600">View <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i></span></div>
+        <span class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary-700">View <i class="fas fa-arrow-right text-xs transition group-hover:translate-x-1"></i></span></div>
       </a>
     </div>
   </div>
@@ -614,8 +614,8 @@ tailwind.config = {
       <div id="svc-minisub" class="reveal r4 card-lift rounded-2xl bg-white border border-mist-dark p-6"><img src="./assets/ic-minisub.png" alt="" class="ic w-16 h-16 object-contain"><h3 class="mt-4 font-display font-bold text-ink">Miniature substations</h3><p class="mt-2 text-sm text-ink-400 leading-relaxed">Factory-built units integrating transformer, switchgear and protection, for fast installation and a reduced footprint.</p></div>
       <div id="svc-metering" class="reveal card-lift rounded-2xl bg-white border border-mist-dark p-6"><img src="./assets/ic-metering.png" alt="" class="ic w-16 h-16 object-contain"><h3 class="mt-4 font-display font-bold text-ink">Bulk metering kiosks</h3><p class="mt-2 text-sm text-ink-400 leading-relaxed">Accurate, secure electricity measurement for municipalities, utilities and large commercial developments.</p></div>
       <div id="svc-custom" class="reveal r2 card-lift rounded-2xl bg-white border border-mist-dark p-6"><img src="./assets/ic-custom.png" alt="" class="ic w-16 h-16 object-contain"><h3 class="mt-4 font-display font-bold text-ink">Special &amp; custom solutions</h3><p class="mt-2 text-sm text-ink-400 leading-relaxed">Custom transformers and specialised equipment developed around unique project specifications and applications.</p></div>
-      <div id="svc-repairs" class="reveal r3 card-lift rounded-2xl bg-white border border-mist-dark p-6"><img src="./assets/ic-repairs.png" alt="" class="ic w-16 h-16 object-contain"><h3 class="mt-4 font-display font-bold text-ink">Repairs &amp; refurbishment</h3><p class="mt-2 text-sm text-ink-400 leading-relaxed">Restore damaged, ageing and underperforming transformers, extending equipment life and improving performance.</p><a href="repairs-maintenance.html" class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600">More <i class="fas fa-arrow-right text-xs"></i></a></div>
-      <div id="svc-maintenance" class="reveal r4 card-lift rounded-2xl bg-white border border-mist-dark p-6"><img src="./assets/ic-maintenance.png" alt="" class="ic w-16 h-16 object-contain"><h3 class="mt-4 font-display font-bold text-ink">Preventative maintenance</h3><p class="mt-2 text-sm text-ink-400 leading-relaxed">Routine inspections, testing and servicing to minimise unexpected downtime and protect critical assets.</p><a href="repairs-maintenance.html" class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600">More <i class="fas fa-arrow-right text-xs"></i></a></div>
+      <div id="svc-repairs" class="reveal r3 card-lift rounded-2xl bg-white border border-mist-dark p-6"><img src="./assets/ic-repairs.png" alt="" class="ic w-16 h-16 object-contain"><h3 class="mt-4 font-display font-bold text-ink">Repairs &amp; refurbishment</h3><p class="mt-2 text-sm text-ink-400 leading-relaxed">Restore damaged, ageing and underperforming transformers, extending equipment life and improving performance.</p><a href="repairs-maintenance.html" class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700">More <i class="fas fa-arrow-right text-xs"></i></a></div>
+      <div id="svc-maintenance" class="reveal r4 card-lift rounded-2xl bg-white border border-mist-dark p-6"><img src="./assets/ic-maintenance.png" alt="" class="ic w-16 h-16 object-contain"><h3 class="mt-4 font-display font-bold text-ink">Preventative maintenance</h3><p class="mt-2 text-sm text-ink-400 leading-relaxed">Routine inspections, testing and servicing to minimise unexpected downtime and protect critical assets.</p><a href="repairs-maintenance.html" class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700">More <i class="fas fa-arrow-right text-xs"></i></a></div>
     </div>
   </div>
 </section>
@@ -655,10 +655,10 @@ tailwind.config = {
       </ol>
     </div>
     <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
-      <figure class="relative rounded-2xl overflow-hidden h-40 md:h-48"><img src="./assets/consulting.jpg" alt="iPOWER engineers reviewing a design" class="w-full h-full object-cover"><figcaption class="absolute bottom-0 inset-x-0 p-3 text-xs font-semibold bg-gradient-to-t from-ink/90 to-transparent">Consult</figcaption></figure>
-      <figure class="relative rounded-2xl overflow-hidden h-40 md:h-48"><img src="./assets/factory.jpg" alt="Transformer on the iPOWER production floor" class="w-full h-full object-cover"><figcaption class="absolute bottom-0 inset-x-0 p-3 text-xs font-semibold bg-gradient-to-t from-ink/90 to-transparent">Manufacture</figcaption></figure>
-      <figure class="relative rounded-2xl overflow-hidden h-40 md:h-48"><img src="./assets/testing.jpg" alt="Transformer test bay" class="w-full h-full object-cover"><figcaption class="absolute bottom-0 inset-x-0 p-3 text-xs font-semibold bg-gradient-to-t from-ink/90 to-transparent">Test</figcaption></figure>
-      <figure class="relative rounded-2xl overflow-hidden h-40 md:h-48"><img src="./assets/delivery.jpg" alt="Transformer being lifted on site" class="w-full h-full object-cover"><figcaption class="absolute bottom-0 inset-x-0 p-3 text-xs font-semibold bg-gradient-to-t from-ink/90 to-transparent">Deliver</figcaption></figure>
+      <figure class="relative rounded-2xl overflow-hidden h-40 md:h-48"><img src="./assets/consulting.jpg" alt="iPOWER engineers reviewing a design" class="w-full h-full object-cover"><figcaption class="absolute bottom-0 inset-x-0 p-3 pt-8 text-xs font-semibold text-white bg-gradient-to-t from-ink via-ink/85 to-transparent">Consult</figcaption></figure>
+      <figure class="relative rounded-2xl overflow-hidden h-40 md:h-48"><img src="./assets/factory.jpg" alt="Transformer on the iPOWER production floor" class="w-full h-full object-cover"><figcaption class="absolute bottom-0 inset-x-0 p-3 pt-8 text-xs font-semibold text-white bg-gradient-to-t from-ink via-ink/85 to-transparent">Manufacture</figcaption></figure>
+      <figure class="relative rounded-2xl overflow-hidden h-40 md:h-48"><img src="./assets/testing.jpg" alt="Transformer test bay" class="w-full h-full object-cover"><figcaption class="absolute bottom-0 inset-x-0 p-3 pt-8 text-xs font-semibold text-white bg-gradient-to-t from-ink via-ink/85 to-transparent">Test</figcaption></figure>
+      <figure class="relative rounded-2xl overflow-hidden h-40 md:h-48"><img src="./assets/delivery.jpg" alt="Transformer being lifted on site" class="w-full h-full object-cover"><figcaption class="absolute bottom-0 inset-x-0 p-3 pt-8 text-xs font-semibold text-white bg-gradient-to-t from-ink via-ink/85 to-transparent">Deliver</figcaption></figure>
     </div>
   </div>
 </section>
@@ -673,8 +673,8 @@ tailwind.config = {
     <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
       <div class="cert reveal rounded-[22px] border border-mist-dark bg-white p-6 flex flex-col">
         <div class="h-24 flex items-center"><img src="./assets/badge-iec.jpg" alt="IEC" class="h-20 w-20 object-contain rounded-full"></div>
-        <div class="text-[.68rem] font-bold uppercase tracking-[.16em] text-primary">International standards</div>
-        <h3 class="mt-1 font-display font-bold text-xl text-ink">IEC certified</h3>
+        <h3 class="font-display font-bold text-xl text-ink">IEC certified</h3>
+        <p class="mt-0.5 text-sm text-ink-500">International standards</p>
         <div class="mt-4 text-xs font-semibold text-ink-400">Transformer</div>
         <div class="mt-1.5 flex flex-wrap gap-1.5"><span class="std-tag">IEC 60076-1:2011</span><span class="std-tag">IEC 60076-2:2011</span><span class="std-tag">IEC 60076-3:2013</span><span class="std-tag">IEC 60076-5:2006</span></div>
         <div class="mt-3 text-xs font-semibold text-ink-400">Miniature substation</div>
@@ -682,8 +682,8 @@ tailwind.config = {
       </div>
       <div class="cert reveal r2 rounded-[22px] border border-mist-dark bg-white p-6 flex flex-col">
         <div class="h-24 flex items-center gap-3"><img src="./assets/badge-sanas.jpg" alt="SANAS" class="h-20 w-20 object-contain rounded-full"><img src="./assets/badge-sabs.png" alt="SABS approved" class="h-16 w-16 object-contain"></div>
-        <div class="text-[.68rem] font-bold uppercase tracking-[.16em] text-primary">South African standards</div>
-        <h3 class="mt-1 font-display font-bold text-xl text-ink">SANS certified</h3>
+        <h3 class="font-display font-bold text-xl text-ink">SANS certified</h3>
+        <p class="mt-0.5 text-sm text-ink-500">South African standards</p>
         <div class="mt-4 text-xs font-semibold text-ink-400">Transformer</div>
         <div class="mt-1.5 flex flex-wrap gap-1.5"><span class="std-tag">SANS 60076-1:2011</span><span class="std-tag">SANS 780:2021</span></div>
         <div class="mt-3 text-xs font-semibold text-ink-400">Miniature substation</div>
@@ -691,8 +691,8 @@ tailwind.config = {
       </div>
       <div class="cert reveal r3 rounded-[22px] border border-mist-dark bg-white p-6 flex flex-col">
         <div class="h-24 flex items-center"><img src="./assets/badge-iso.jpg" alt="ISO and TÜV" class="h-16 w-32 object-contain"></div>
-        <div class="text-[.68rem] font-bold uppercase tracking-[.16em] text-primary">Quality management</div>
-        <h3 class="mt-1 font-display font-bold text-xl text-ink">ISO certified</h3>
+        <h3 class="font-display font-bold text-xl text-ink">ISO certified</h3>
+        <p class="mt-0.5 text-sm text-ink-500">Quality management</p>
         <div class="mt-4 space-y-2.5">
           <div class="flex items-center gap-3"><span class="std-tag">ISO 9001:2015</span><span class="text-xs text-ink-400">Quality</span></div>
           <div class="flex items-center gap-3"><span class="std-tag">ISO 14001:2015</span><span class="text-xs text-ink-400">Environment</span></div>
@@ -708,8 +708,8 @@ tailwind.config = {
             <text x="50" y="58" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#fff">L1</text>
           </svg>
         </div>
-        <div class="relative text-[.68rem] font-bold uppercase tracking-[.16em] text-cyan">Procurement recognition</div>
-        <h3 class="relative mt-1 font-display font-bold text-xl">Level 1 BBBEE</h3>
+        <h3 class="relative font-display font-bold text-xl">Level 1 BBBEE</h3>
+        <p class="relative mt-0.5 text-sm text-white/80">Procurement recognition</p>
         <p class="relative mt-4 text-sm text-white/70 leading-relaxed">Level 1 BBBEE contributor with <b class="text-white">135% preferential procurement recognition</b>.</p>
       </div>
     </div>
@@ -725,14 +725,14 @@ tailwind.config = {
     <div class="reveal">
       <h2 class="font-display font-bold text-4xl sm:text-5xl leading-[1.05]">Our purpose is <span class="glow-text">what sets us apart.</span></h2>
       <p class="mt-5 text-white/70 leading-relaxed text-lg">To partner with our clients in achieving exceptional results through innovative manufacturing technologies and tailored electrical products and solutions that meet their unique requirements.</p>
-      <p class="mt-4 text-white/55 text-sm leading-relaxed">Competitively priced products, shorter lead-times, stock availability and best-in-class housekeeping, while conforming to the latest international standards.</p>
+      <p class="mt-4 text-white/80 text-sm leading-relaxed">Competitively priced products, shorter lead-times, stock availability and best-in-class housekeeping, while conforming to the latest international standards.</p>
     </div>
     <div class="reveal r2 relative">
       <div class="grid grid-cols-2 gap-3">
-        <div class="quad glass rounded-tl-[60px] rounded-2xl p-6 sm:p-8"><i class="fas fa-person-running text-cyan text-2xl"></i><h3 class="mt-3 font-display font-bold text-xl">More agile</h3><p class="mt-1 text-sm text-white/60">Proactive and responsive.</p></div>
-        <div class="quad glass rounded-tr-[60px] rounded-2xl p-6 sm:p-8 text-right"><i class="fas fa-shield-heart text-cyan text-2xl"></i><h3 class="mt-3 font-display font-bold text-xl">More resilient</h3><p class="mt-1 text-sm text-white/60">In an ever-changing environment.</p></div>
-        <div class="quad glass rounded-bl-[60px] rounded-2xl p-6 sm:p-8"><i class="fas fa-bullseye text-cyan text-2xl"></i><h3 class="mt-3 font-display font-bold text-xl">More relevant</h3><p class="mt-1 text-sm text-white/60">Practical, solution-focused infrastructure.</p></div>
-        <div class="quad glass rounded-br-[60px] rounded-2xl p-6 sm:p-8 text-right"><i class="fas fa-chart-line text-cyan text-2xl"></i><h3 class="mt-3 font-display font-bold text-xl">More profitable</h3><p class="mt-1 text-sm text-white/60">Reliable products, long-term value.</p></div>
+        <div class="quad glass rounded-tl-[60px] rounded-2xl p-6 sm:p-8"><i class="fas fa-person-running text-cyan text-2xl"></i><h3 class="mt-3 font-display font-bold text-xl">More agile</h3><p class="mt-1 text-sm text-white/90">Proactive and responsive.</p></div>
+        <div class="quad glass rounded-tr-[60px] rounded-2xl p-6 sm:p-8 text-right"><i class="fas fa-shield-heart text-cyan text-2xl"></i><h3 class="mt-3 font-display font-bold text-xl">More resilient</h3><p class="mt-1 text-sm text-white/90">In an ever-changing environment.</p></div>
+        <div class="quad glass rounded-bl-[60px] rounded-2xl p-6 sm:p-8"><i class="fas fa-bullseye text-cyan text-2xl"></i><h3 class="mt-3 font-display font-bold text-xl">More relevant</h3><p class="mt-1 text-sm text-white/90">Practical, solution-focused infrastructure.</p></div>
+        <div class="quad glass rounded-br-[60px] rounded-2xl p-6 sm:p-8 text-right"><i class="fas fa-chart-line text-cyan text-2xl"></i><h3 class="mt-3 font-display font-bold text-xl">More profitable</h3><p class="mt-1 text-sm text-white/90">Reliable products, long-term value.</p></div>
       </div>
       <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 sm:w-28 sm:h-28 rounded-full navy-bg border-4 border-ink flex items-center justify-center shadow-2xl pointer-events-none"><img src="./assets/mark-white-256.png" alt="" class="w-14 sm:w-16"></div>
     </div>
@@ -779,15 +779,15 @@ tailwind.config = {
     </div>
     <div class="mt-10 grid md:grid-cols-2 gap-6">
       <article class="reveal card-lift rounded-[22px] border border-mist-dark overflow-hidden bg-white grid sm:grid-cols-5">
-        <div class="sm:col-span-2 relative min-h-[180px]"><img src="./assets/delivery.jpg" alt="iPOWER transformer on site" class="absolute inset-0 w-full h-full object-cover"></div>
-        <div class="sm:col-span-3 p-6"><span class="text-[.68rem] font-bold uppercase tracking-[.16em] text-primary">Project</span>
-          <h3 class="mt-2 font-display font-bold text-lg text-ink leading-snug">Medium voltage infrastructure at Nonesi Mall strengthened by locally manufactured iPOWER transformers</h3>
+        <div class="sm:col-span-2 relative min-h-[180px]"><img src="./assets/delivery.jpg" alt="iPOWER transformer on site" class="absolute inset-0 w-full h-full object-cover"><span class="absolute top-3 left-3 rounded-full bg-white text-ink text-xs font-bold px-3 py-1">Project</span></div>
+        <div class="sm:col-span-3 p-6">
+          <h3 class=" font-display font-bold text-lg text-ink leading-snug">Medium voltage infrastructure at Nonesi Mall strengthened by locally manufactured iPOWER transformers</h3>
           <p class="mt-2 text-sm text-ink-400">Part of the R76 million expansion of Nonesi Mall in Komani (Queenstown).</p></div>
       </article>
       <article class="reveal r2 card-lift rounded-[22px] border border-mist-dark overflow-hidden bg-white grid sm:grid-cols-5">
-        <div class="sm:col-span-2 relative min-h-[180px] navy-bg flex items-center justify-center"><div class="blueprint absolute inset-0"></div><i class="relative fas fa-golf-ball-tee text-cyan text-5xl"></i></div>
-        <div class="sm:col-span-3 p-6"><span class="text-[.68rem] font-bold uppercase tracking-[.16em] text-primary">Community</span>
-          <h3 class="mt-2 font-display font-bold text-lg text-ink leading-snug">iPOWER proudly sponsors IMESA Golf Day</h3>
+        <div class="sm:col-span-2 relative min-h-[180px] navy-bg flex items-center justify-center"><div class="blueprint absolute inset-0"></div><i class="relative fas fa-golf-ball-tee text-cyan text-5xl"></i><span class="absolute top-3 left-3 rounded-full bg-white text-ink text-xs font-bold px-3 py-1">Community</span></div>
+        <div class="sm:col-span-3 p-6">
+          <h3 class=" font-display font-bold text-lg text-ink leading-snug">iPOWER proudly sponsors IMESA Golf Day</h3>
           <p class="mt-2 text-sm text-ink-400">Supporting engineering excellence and strengthening connections in municipal engineering.</p></div>
       </article>
     </div>
@@ -842,10 +842,10 @@ tailwind.config = {
         <img src="./assets/logo-full-white.png" alt="iPOWER" class="relative h-16 w-auto">
         <p class="relative mt-3 text-white/60 text-sm">Transformers South Africa</p>
         <ul class="relative mt-8 space-y-6">
-          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-phone"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/50 font-semibold">Phone</div><a href="tel:+27130040693" class="block font-semibold hover:text-cyan transition">013 004 0693</a></div></li>
-          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-envelope"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/50 font-semibold">General</div><a href="mailto:info@ipowersa.co.za" class="block font-semibold hover:text-cyan transition break-all">info@ipowersa.co.za</a></div></li>
-          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-file-invoice-dollar"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/50 font-semibold">Sales &amp; quotes</div><a href="mailto:sales@ipowersa.co.za" class="block font-semibold hover:text-cyan transition break-all">sales@ipowersa.co.za</a></div></li>
-          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-location-dot"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/50 font-semibold">Address</div><p class="font-semibold leading-snug">59 New Road, Glen Austin AH,<br>Midrand, Gauteng, South Africa</p></div></li>
+          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-phone"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/75 font-semibold">Phone</div><a href="tel:+27130040693" class="block font-semibold hover:text-cyan transition">013 004 0693</a></div></li>
+          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-envelope"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/75 font-semibold">General</div><a href="mailto:info@ipowersa.co.za" class="block font-semibold hover:text-cyan transition break-all">info@ipowersa.co.za</a></div></li>
+          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-file-invoice-dollar"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/75 font-semibold">Sales &amp; quotes</div><a href="mailto:sales@ipowersa.co.za" class="block font-semibold hover:text-cyan transition break-all">sales@ipowersa.co.za</a></div></li>
+          <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-xl grad-bg flex items-center justify-center"><i class="fas fa-location-dot"></i></span><div><div class="text-xs uppercase tracking-[.14em] text-white/75 font-semibold">Address</div><p class="font-semibold leading-snug">59 New Road, Glen Austin AH,<br>Midrand, Gauteng, South Africa</p></div></li>
         </ul>
       </div>
 
@@ -930,9 +930,9 @@ tailwind.config = {
       </ul>
     </div>
   </div>
-  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/45">
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/70">
     <p>&copy; 2026 iPOWER Transformers South Africa. All rights reserved.</p>
-    <p>Website by <a href="https://vantagepc.co.za" target="_blank" rel="noopener" class="text-white/70 hover:text-cyan transition">Vantage Point Consulting</a></p>
+    <p>Website by <a href="https://vantagepc.co.za" target="_blank" rel="noopener" class="text-white/90 hover:text-cyan transition">Vantage Point Consulting</a></p>
   </div>
 </footer>
 
