@@ -73,7 +73,7 @@ tailwind.config = {
   @media (max-width:768px) { .hero-bg, .parallax-band { background-attachment:scroll; } }
   .ring-deco { position:absolute; pointer-events:none; animation:spinSlow 90s linear infinite; }
   .paper-glow { position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none; }
-  .glass { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  .glass { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); }
 
   /* Hero transformer schematic */
   .schem .wire { fill:none; stroke:rgba(105,207,243,.22); stroke-width:2; }
@@ -215,6 +215,25 @@ tailwind.config = {
     .ring-deco, .schem .pulse, .schem .flux, .schem .wave-in, .schem .wave-out, .hub svg.links line, .loop .ring-flow, .sine-band, .scroll-mouse::after, .hub-center img, .diag .pulse, .diag .enclosure { animation:none !important; }
     .hero-bg, .parallax-band { background-attachment:scroll; }
   }
+
+  /* House glass layer (BUILD_RULES s10, Emil apple-design s12/14): floating chrome only */
+  #main-nav.scrolled { background:rgba(255,255,255,.68) !important; -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 10px 30px -12px rgba(10,22,40,.22); }
+  #main-nav.scrolled::after { content:''; position:absolute; left:0; right:0; top:100%; height:14px; pointer-events:none;
+    background:linear-gradient(to bottom, rgba(255,255,255,.35), rgba(255,255,255,0)); }
+  #main-nav.scrolled .nav-link { font-weight:600; }
+  #mobile-menu { background:rgba(255,255,255,.80); -webkit-backdrop-filter:blur(22px) saturate(180%); backdrop-filter:blur(22px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6); }
+  #mobile-menu > * { opacity:0; transform:scale(.97) translateY(-4px); transition:opacity .24s cubic-bezier(.23,1,.32,1), transform .24s cubic-bezier(.23,1,.32,1); }
+  #mobile-menu.open > * { opacity:1; transform:none; }
+  @media (prefers-reduced-transparency: reduce) {
+    #main-nav.scrolled, #mobile-menu { background:#fff !important; -webkit-backdrop-filter:none; backdrop-filter:none; }
+    .glass, .btn-outline { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  }
+  @media (prefers-contrast: more) {
+    #main-nav.scrolled, #mobile-menu { background:#fff !important; -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:1px solid #11233d; }
+  }
+  @media (prefers-reduced-motion: reduce) { #mobile-menu > * { transition:opacity .15s linear; transform:none; } }
 </style>
   <link rel="icon" href="./assets/favicon.png">
   <link rel="shortcut icon" href="./assets/favicon.png">
@@ -262,7 +281,7 @@ tailwind.config = {
       </button>
     </div>
   </div>
-  <div id="mobile-menu" class="xl:hidden bg-white">
+  <div id="mobile-menu" class="xl:hidden">
     <div class="px-5 py-4 flex flex-col gap-1 text-ink-700 font-medium border-t border-mist-dark">
       <a href="index.html#about" class="mobile-link py-2.5">Who we are</a>
       <a href="index.html#products" class="mobile-link py-2.5">Our products</a>
@@ -406,7 +425,7 @@ tailwind.config = {
         </div>
         <input type="hidden" name="Product" value="Step-up &amp; step-down">
         <div><label class="label" for="c-msg">What are your requirements? *</label><textarea id="c-msg" name="Message" rows="5" class="field" required placeholder="Rating (kVA), voltages, quantity, timeline or the fault you're seeing."></textarea></div>
-        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 8 + 2? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary w-full sm:w-auto rounded-lg px-8 py-4 font-semibold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send enquiry</button>
+        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 3 + 6? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary w-full sm:w-auto rounded-lg px-8 py-4 font-semibold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send enquiry</button>
         <p class="form-status rounded-xl bg-primary-50 text-primary-800 px-4 py-3 text-sm" role="status"></p>
       </form>
     </div>
@@ -561,7 +580,7 @@ tailwind.config = {
 <script>
 (function(){
   var _lt=Date.now();
-  var _ans=10;
+  var _ans=9;
   document.querySelectorAll('form').forEach(function(f){
     f.addEventListener('submit',function(e){
       var hp=f.querySelector('[name="website_url_hp"]');
